@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "_readme": "Example config. Copy this file to config/channels.local.json (git-ignored, takes precedence when present) and fill in your real values. 'youtube_channel_id' (UC...) and 'google_account' (owner/manager e-mail) may stay empty: the validator reports them as pending. 'src_prefixes' = prefixes of the 'src'/'sck' values used in the Hotmart links of the video descriptions (see docs/tracking-convention.md). 'hotmart_product_ids' = attribution fallback: when a sale's src/sck matches no prefix, the channel that owns the product gets the sale. Run `npm run validate-config` after editing.",
+  "channels": [
+    {
+      "id": "channel_a",
+      "name": "Example Channel A",
+      "youtube_channel_id": "",
+      "google_account": "",
+      "src_prefixes": ["yt_channel_a"],
+      "hotmart_product_ids": ["100001", "100002"],
+      "launch_date": "2024-01-01",
+      "reference_currency": "USD"
+    },
+    {
+      "id": "channel_b",
+      "name": "Example Channel B",
+      "youtube_channel_id": "",
+      "google_account": "",
+      "src_prefixes": ["yt_channel_b"],
+      "hotmart_product_ids": ["100003"],
+      "launch_date": "2024-06-01",
+      "reference_currency": "USD"
+    }
+  ]
+}
