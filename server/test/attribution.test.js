@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { attributeSale, reattributeAll, manualAttribute, unattributedStats } from '../src/sync/attribution.js';
-import { buildAttributionResolver } from '../src/config/channels.js';
+import { buildAttributionResolver, buildProductResolver } from '../src/config/channels.js';
 import { makeDb } from './helpers.js';
 import { upsertSales } from '../src/sync/hotmart.js';
 
@@ -22,6 +22,40 @@ describe('attributeSale matrix', () => {
   it('manual previous is preserved', () => {
     const r = attributeSale({ src: 'yt_channel_a' }, resolve, { previous: { attribution_source: 'manual', channel_id: 'channel_b' } });
     expect(r).toEqual({ channel_id: 'channel_b', attribution_source: 'manual' });
+  });
+});
+
+describe('product → channel fallback', () => {
+  const resolveProduct = buildProductResolver([
+    { id: 'channel_a', src_prefixes: ['yt_channel_a'], hotmart_product_ids: ['100001', 100002] },
+    { id: 'channel_f', src_prefixes: ['yt_channel_f'], hotmart_product_ids: ['100003'] },
+  ]);
+
+  it('kicks in when src/sck match nothing (per-video codes like v2)', () => {
+    const r = attributeSale({ src: null, sck: 'v2', product_id: '100001' }, resolve, { resolveProduct });
+    expect(r).toEqual({ channel_id: 'channel_a', attribution_source: 'auto' });
+  });
+
+  it('src prefix wins over the product owner', () => {
+    const r = attributeSale({ src: 'yt_channel_b_x', product_id: '100001' }, resolve, { resolveProduct });
+    expect(r.channel_id).toBe('channel_b');
+  });
+
+  it('tolerates numeric ids and unknown products', () => {
+    expect(resolveProduct(100002)).toBe('channel_a');
+    expect(resolveProduct('100003')).toBe('channel_f');
+    expect(resolveProduct('999')).toBe(null);
+    expect(resolveProduct(null)).toBe(null);
+    expect(attributeSale({ src: 'nope', product_id: '999' }, resolve, { resolveProduct }).attribution_source).toBe('unmatched');
+  });
+
+  it('upsertSales attributes by product via the REAL config (ebook → channel_a)', () => {
+    const db = makeDb();
+    upsertSales(db, [
+      { transaction_id: 'PV1', product_id: '100001', commission_amount: 19.14, commission_currency: 'USD', src: null, sck: 'v2', order_date: '2026-05-02', refund_amount: 0 },
+    ]);
+    const row = db.prepare("SELECT channel_id, attribution_source FROM sales WHERE transaction_id='PV1'").get();
+    expect(row).toEqual({ channel_id: 'channel_a', attribution_source: 'auto' });
   });
 });
 
