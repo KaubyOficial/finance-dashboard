@@ -14,7 +14,10 @@ export function resolveChannelsConfigPath(dir = configDir) {
   const local = path.join(dir, 'channels.local.json');
   return fs.existsSync(local) ? local : path.join(dir, 'channels.json');
 }
-export const channelsConfigPath = resolveChannelsConfigPath();
+// FINANCE_CHANNELS_CONFIG (relative to the repo root) pins tests/e2e to the example file.
+export const channelsConfigPath = process.env.FINANCE_CHANNELS_CONFIG
+  ? path.resolve(repoRoot, process.env.FINANCE_CHANNELS_CONFIG)
+  : resolveChannelsConfigPath();
 export const envPath = path.join(repoRoot, '.env');
 
 // FINANCE_DATA_DIR lets tests/e2e isolate the DB in a temp dir.
