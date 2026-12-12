@@ -28,7 +28,7 @@ describe('attributeSale matrix', () => {
 describe('product → channel fallback', () => {
   const resolveProduct = buildProductResolver([
     { id: 'channel_a', src_prefixes: ['yt_channel_a'], hotmart_product_ids: ['100001', 100002] },
-    { id: 'channel_f', src_prefixes: ['yt_channel_f'], hotmart_product_ids: ['100003'] },
+    { id: 'channel_c', src_prefixes: ['yt_channel_c'], hotmart_product_ids: ['100003'] },
   ]);
 
   it('kicks in when src/sck match nothing (per-video codes like v2)', () => {
@@ -43,7 +43,7 @@ describe('product → channel fallback', () => {
 
   it('tolerates numeric ids and unknown products', () => {
     expect(resolveProduct(100002)).toBe('channel_a');
-    expect(resolveProduct('100003')).toBe('channel_f');
+    expect(resolveProduct('100003')).toBe('channel_c');
     expect(resolveProduct('999')).toBe(null);
     expect(resolveProduct(null)).toBe(null);
     expect(attributeSale({ src: 'nope', product_id: '999' }, resolve, { resolveProduct }).attribution_source).toBe('unmatched');

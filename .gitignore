@@ -23,3 +23,6 @@ playwright-report/
 .idea/
 .DS_Store
 Thumbs.db
+
+# real channel config (IDs, account e-mails) — see README
+config/channels.local.json

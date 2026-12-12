@@ -1,4 +1,4 @@
-# Reconciliação — <YYYY-MM> (S7.2)
+# Reconciliação — <YYYY-MM>
 
 Comparação formal de 1 mês FECHADO entre as fontes oficiais e o dashboard.
 Preencher e salvar como `docs/reconciliation-YYYY-MM.md`.

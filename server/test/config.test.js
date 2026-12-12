@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { validateChannelsConfig, buildAttributionResolver, syncChannelsFromConfig } from '../src/config/channels.js';
+import { resolveChannelsConfigPath } from '../src/paths.js';
 import { makeDb } from './helpers.js';
 
 function writeCfg(obj) {
@@ -10,6 +11,15 @@ function writeCfg(obj) {
   fs.writeFileSync(p, JSON.stringify(obj));
   return p;
 }
+
+describe('channels config path', () => {
+  it('prefers channels.local.json over channels.json when it exists', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cfgdir-'));
+    expect(resolveChannelsConfigPath(dir)).toBe(path.join(dir, 'channels.json'));
+    fs.writeFileSync(path.join(dir, 'channels.local.json'), '{}');
+    expect(resolveChannelsConfigPath(dir)).toBe(path.join(dir, 'channels.local.json'));
+  });
+});
 
 describe('channels config validator', () => {
   it('accepts a valid config, flags pending placeholders as warnings', () => {
@@ -89,12 +99,12 @@ describe('channels config validator', () => {
 
   it('resolver prefers the longest matching prefix', () => {
     const resolve = buildAttributionResolver([
-      { id: 'de', src_prefixes: ['yt_channel_a'] },
-      { id: 'de_v', src_prefixes: ['yt_channel_a_video9'] },
+      { id: 'de', src_prefixes: ['yt_a'] },
+      { id: 'de_v', src_prefixes: ['yt_a_video9'] },
     ]);
-    expect(resolve('yt_channel_a_video9_extra')).toBe('de_v');
-    expect(resolve('yt_channel_a_other')).toBe('de');
+    expect(resolve('yt_a_video9_extra')).toBe('de_v');
+    expect(resolve('yt_a_other')).toBe('de');
     expect(resolve('nope')).toBe(null);
-    expect(resolve('YT_CHANNEL_A')).toBe('de'); // case-insensitive
+    expect(resolve('YT_A')).toBe('de'); // case-insensitive
   });
 });

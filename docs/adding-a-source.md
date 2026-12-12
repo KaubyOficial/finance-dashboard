@@ -1,6 +1,6 @@
-# Adicionar uma fonte nova (S8.4)
+# Adicionar uma fonte nova
 
-O pipeline segue o padrão pluggable: cada fonte é um módulo em
+O pipeline segue um padrão simples de plugins: cada fonte é um módulo em
 `server/src/sync/` que faz **upsert idempotente** por chave natural e escreve no
 `sync_log`. O motor de P&L não precisa saber da fonte — ele só lê as tabelas.
 
@@ -16,7 +16,7 @@ O pipeline segue o padrão pluggable: cada fonte é um módulo em
 4. Plugue no `runSyncAll` (`server/src/sync/syncAll.js`).
 
 ## Fonte de CUSTO automática (ex.: Meta Ads spend como custo)
-O hook já está pronto: **Meta Ads não tem API aqui por ora** (decisão do plano),
+O hook já está pronto: **Meta Ads não tem integração por ora**,
 mas o gasto pode entrar como custo automático:
 1. Crie `server/src/sync/metaAdsCost.js` que busca o spend por dia/campanha.
 2. Mapeie campanha → canal (por naming ou tabela de config).
@@ -26,6 +26,6 @@ mas o gasto pode entrar como custo automático:
 
 ## Regras invioláveis
 - **Idempotência**: rodar 2× nunca duplica (teste isso).
-- **Nada de segredo em log** (S7.4).
+- **Nada de segredo em log**.
 - **Registrar no `sync_log`** para aparecer em `/settings`.
 - **Cobrir com teste** usando um `transport` fake (sem rede).

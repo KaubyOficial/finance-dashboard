@@ -1,5 +1,5 @@
 // src/sck → channel attribution (S2.3), with a product → channel FALLBACK
-// (products are language-specific — decision 2026-07-07). Manual attributions are
+// (products are language-specific). Manual attributions are
 // sticky: a re-sync or re-attribute never overwrites a human decision (S2.5).
 import { buildAttributionResolver, buildProductResolver, getConfigChannels } from '../config/channels.js';
 

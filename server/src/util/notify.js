@@ -1,5 +1,5 @@
 // Windows desktop toast via PowerShell NotifyIcon balloon — no dependency.
-// Ported from the usual pattern. No-op off Windows. Used for sync-failure
+// No-op off Windows. Used for sync-failure
 // alerts (S6.2).
 import { spawn } from 'node:child_process';
 import { log } from '../logger.js';

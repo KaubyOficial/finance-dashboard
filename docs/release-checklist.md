@@ -1,6 +1,6 @@
-# Gate de release (S7.5)
+# Checklist de release
 
-Nada é "done" sem 100% disto — com evidência.
+Marque cada item com evidência antes de publicar uma versão.
 
 ## Qualidade de código
 - [ ] `npm run lint` verde
@@ -18,7 +18,7 @@ Nada é "done" sem 100% disto — com evidência.
 - [ ] Backup diário gerando arquivos em `server/data/backups/` (rotação 14 dias)
 - [ ] `npm run restore -- --latest` testado uma vez
 
-## Segurança (S7.4)
+## Segurança
 - [ ] Tokens criptografados at-rest (AES-256-GCM / keyfile 0600 ou `FINANCE_ENCRYPTION_KEY`)
 - [ ] Grep de segredos nos logs = zero
 - [ ] Servidor recusa host não-localhost (teste `api.test.js`)
@@ -28,4 +28,4 @@ Nada é "done" sem 100% disto — com evidência.
 - [ ] `docs/setup-google.md`, `docs/setup-hotmart.md`, `docs/tracking-convention.md`, `docs/adding-a-source.md` revisados
 - [ ] README atualizado
 
-_Data de assinatura:_ ______  _Por:_ ______
+_Data:_ ______  _Por:_ ______

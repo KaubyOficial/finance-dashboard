@@ -34,7 +34,7 @@ describe('hotmart pure mappers', () => {
 
   it('pickCommission reads the sales/commissions shape (nested value + currency_code)', () => {
     const c = pickCommission(
-      [{ source: 'PRODUCER', commission: { value: 19.14, currency_code: 'USD' }, user: { name: 'Producer' } }],
+      [{ source: 'PRODUCER', commission: { value: 19.14, currency_code: 'USD' }, user: { name: 'Owner A' } }],
       'PRODUCER'
     );
     expect(c).toMatchObject({ amount: 19.14, currency: 'USD', role: 'PRODUCER' });

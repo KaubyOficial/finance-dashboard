@@ -9,7 +9,12 @@ export const serverRoot = path.resolve(here, '..'); // server/
 export const repoRoot = path.resolve(serverRoot, '..'); // finance-dashboard/
 
 export const configDir = path.join(repoRoot, 'config');
-export const channelsConfigPath = path.join(configDir, 'channels.json');
+// channels.local.json (git-ignored, real IDs/emails) wins over the tracked example channels.json.
+export function resolveChannelsConfigPath(dir = configDir) {
+  const local = path.join(dir, 'channels.local.json');
+  return fs.existsSync(local) ? local : path.join(dir, 'channels.json');
+}
+export const channelsConfigPath = resolveChannelsConfigPath();
 export const envPath = path.join(repoRoot, '.env');
 
 // FINANCE_DATA_DIR lets tests/e2e isolate the DB in a temp dir.

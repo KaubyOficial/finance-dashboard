@@ -23,49 +23,49 @@ describe('resolveAccountForChannel', () => {
   // one channel's revenue under the other.
   it('binds a delegated Brand Account channel to its own token, not the delegate\'s other channel', () => {
     const db = freshDb();
-    addToken(db, { account: 'channel_c', email: 'owner-a@example.com' });
-    addToken(db, { account: 'channel_d', email: 'owner-a@example.com' });
+    addToken(db, { account: 'channel_a', email: 'owner-a@example.com' });
+    addToken(db, { account: 'channel_b', email: 'owner-a@example.com' });
 
     const shared = 'owner-a@example.com';
-    expect(resolveAccountForChannel(db, { id: 'channel_d', google_account: shared })).toBe(
-      'channel_d'
+    expect(resolveAccountForChannel(db, { id: 'channel_b', google_account: shared })).toBe(
+      'channel_b'
     );
-    expect(resolveAccountForChannel(db, { id: 'channel_c', google_account: shared })).toBe('channel_c');
+    expect(resolveAccountForChannel(db, { id: 'channel_a', google_account: shared })).toBe('channel_a');
   });
 
   // The config may still name the channel's human owner (the primary owner of the Brand
   // Account) rather than the delegate that actually holds the token.
   it('prefers the per-channel token even when google_account names a different identity', () => {
     const db = freshDb();
-    addToken(db, { account: 'channel_e', email: 'owner-c@example.com' });
-    addToken(db, { account: 'channel_d', email: 'owner-a@example.com' });
+    addToken(db, { account: 'channel_c', email: 'owner-c@example.com' });
+    addToken(db, { account: 'channel_b', email: 'owner-a@example.com' });
 
     expect(
-      resolveAccountForChannel(db, { id: 'channel_d', google_account: 'owner-b@example.com' })
-    ).toBe('channel_d');
+      resolveAccountForChannel(db, { id: 'channel_b', google_account: 'owner-b@example.com' })
+    ).toBe('channel_b');
   });
 
   it('still resolves by email for channels authorized under their own account name', () => {
     const db = freshDb();
-    addToken(db, { account: 'channel_e', email: 'owner-c@example.com' });
+    addToken(db, { account: 'channel_c', email: 'owner-c@example.com' });
 
-    expect(resolveAccountForChannel(db, { id: 'channel_e', google_account: 'owner-c@example.com' })).toBe(
-      'channel_e'
+    expect(resolveAccountForChannel(db, { id: 'channel_c', google_account: 'owner-c@example.com' })).toBe(
+      'channel_c'
     );
   });
 
   it('ignores a revoked per-channel token and falls back to the email match', () => {
     const db = freshDb();
-    addToken(db, { account: 'channel_d', email: 'owner-a@example.com', revoked: 1 });
-    addToken(db, { account: 'channel_c', email: 'owner-a@example.com' });
+    addToken(db, { account: 'channel_b', email: 'owner-a@example.com', revoked: 1 });
+    addToken(db, { account: 'channel_a', email: 'owner-a@example.com' });
 
     expect(
-      resolveAccountForChannel(db, { id: 'channel_d', google_account: 'owner-a@example.com' })
-    ).toBe('channel_c');
+      resolveAccountForChannel(db, { id: 'channel_b', google_account: 'owner-a@example.com' })
+    ).toBe('channel_a');
   });
 
   it('returns null when nothing is authorized', () => {
     const db = freshDb();
-    expect(resolveAccountForChannel(db, { id: 'channel_d', google_account: 'x@gmail.com' })).toBeNull();
+    expect(resolveAccountForChannel(db, { id: 'channel_b', google_account: 'x@example.com' })).toBeNull();
   });
 });

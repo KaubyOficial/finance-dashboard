@@ -1,4 +1,4 @@
-# Setup — Hotmart API (S0.4)
+# Setup — Hotmart API
 
 ## 1. Criar credencial de desenvolvedor
 1. Painel Hotmart → **Ferramentas → Credenciais Hotmart** (ou *Developers* / API).
@@ -12,6 +12,7 @@
    HOTMART_ROLE=PRODUCER        # seu papel de comissão (PRODUCER | AFFILIATE | CO_PRODUCER)
    ```
 
+> Use credenciais exclusivas para este app. Se uma credencial antiga estiver embutida em outro fluxo ou script, **rotacione-a**.
 
 ## 2. Validar
 Após preencher o `.env`:
@@ -22,5 +23,5 @@ Deve puxar as vendas reais. Confira em **Sync & Config** (`/settings`) o status 
 
 ## Como a comissão é contabilizada
 - Gravamos a **comissão líquida** do seu papel (`HOTMART_ROLE`), não o preço cheio. Entradas `MARKETPLACE` (taxa da Hotmart) são ignoradas.
-- **Reembolsos / chargebacks** (`REFUNDED`, `CHARGEBACK`, `PARTIALLY_REFUNDED`, `PROTESTED`): a venda original é mantida; o estorno entra como **receita negativa no mês do evento de estorno** (S2.4).
+- **Reembolsos / chargebacks** (`REFUNDED`, `CHARGEBACK`, `PARTIALLY_REFUNDED`, `PROTESTED`): a venda original é mantida; o estorno entra como **receita negativa no mês do evento de estorno**.
 - Vendas sem `src` reconhecido caem no bucket **"Não atribuído"** (sempre visível). Atribua em lote depois se quiser.

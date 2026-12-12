@@ -1,7 +1,7 @@
-// Loads and validates config/channels.json, and mirrors it into the `channels`
+// Loads and validates the channels config (config/channels.local.json or channels.json), and mirrors it into the `channels`
 // table. Distinguishes STRUCTURAL errors (break the file) from PENDING
 // placeholders (empty youtube_channel_id / google_account) — the latter are
-// warnings so the template is usable before the real IDs are filled in (S0.5).
+// warnings so the template is usable before the real IDs are filled in.
 import fs from 'node:fs';
 import { z } from 'zod';
 import { channelsConfigPath } from '../paths.js';

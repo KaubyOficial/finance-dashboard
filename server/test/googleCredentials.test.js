@@ -2,10 +2,10 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { googleCredentials, googleConfigured } from '../src/env.js';
 
 const OVERRIDE_KEYS = [
-  'GOOGLE_CLIENT_ID__CHANNEL_D',
-  'GOOGLE_CLIENT_SECRET__CHANNEL_D',
-  'GOOGLE_CLIENT_ID__channel_d',
-  'GOOGLE_CLIENT_SECRET__channel_d',
+  'GOOGLE_CLIENT_ID__CHANNEL_B',
+  'GOOGLE_CLIENT_SECRET__CHANNEL_B',
+  'GOOGLE_CLIENT_ID__channel_b',
+  'GOOGLE_CLIENT_SECRET__channel_b',
 ];
 
 describe('googleCredentials — per-account OAuth client', () => {
@@ -32,10 +32,10 @@ describe('googleCredentials — per-account OAuth client', () => {
   });
 
   it('uses the account override when both halves are set', () => {
-    process.env.GOOGLE_CLIENT_ID__CHANNEL_D = 'own-id.apps.googleusercontent.com';
-    process.env.GOOGLE_CLIENT_SECRET__CHANNEL_D = 'own-secret';
+    process.env.GOOGLE_CLIENT_ID__CHANNEL_B = 'own-id.apps.googleusercontent.com';
+    process.env.GOOGLE_CLIENT_SECRET__CHANNEL_B = 'own-secret';
 
-    const c = googleCredentials('channel_d');
+    const c = googleCredentials('channel_b');
     expect(c).toMatchObject({ clientId: 'own-id.apps.googleusercontent.com', clientSecret: 'own-secret', source: 'account' });
   });
 
@@ -43,10 +43,10 @@ describe('googleCredentials — per-account OAuth client', () => {
   // so an override must never leak onto another account — that would invalidate the tokens
   // of channels that already work and get them marked revoked on the next sync.
   it('does not leak an override onto other accounts or the shared client', () => {
-    process.env.GOOGLE_CLIENT_ID__CHANNEL_D = 'own-id';
-    process.env.GOOGLE_CLIENT_SECRET__CHANNEL_D = 'own-secret';
+    process.env.GOOGLE_CLIENT_ID__CHANNEL_B = 'own-id';
+    process.env.GOOGLE_CLIENT_SECRET__CHANNEL_B = 'own-secret';
 
-    for (const other of ['channel_a', 'channel_e', 'channel_c', 'channel_b']) {
+    for (const other of ['channel_a', 'channel_c', 'channel_d', 'channel_e']) {
       expect(googleCredentials(other).source).toBe('shared');
       expect(googleCredentials(other).clientId).not.toBe('own-id');
     }
@@ -54,16 +54,16 @@ describe('googleCredentials — per-account OAuth client', () => {
   });
 
   it('matches the override case-insensitively (Windows env vars)', () => {
-    process.env.GOOGLE_CLIENT_ID__channel_d = 'lower-id';
-    process.env.GOOGLE_CLIENT_SECRET__channel_d = 'lower-secret';
+    process.env.GOOGLE_CLIENT_ID__channel_b = 'lower-id';
+    process.env.GOOGLE_CLIENT_SECRET__channel_b = 'lower-secret';
 
-    expect(googleCredentials('channel_d')).toMatchObject({ clientId: 'lower-id', source: 'account' });
+    expect(googleCredentials('channel_b')).toMatchObject({ clientId: 'lower-id', source: 'account' });
   });
 
   it('throws instead of silently falling back when only half the override is set', () => {
-    process.env.GOOGLE_CLIENT_ID__CHANNEL_D = 'own-id';
+    process.env.GOOGLE_CLIENT_ID__CHANNEL_B = 'own-id';
 
-    expect(() => googleCredentials('channel_d')).toThrow(/GOOGLE_CLIENT_SECRET__CHANNEL_D/);
-    expect(() => googleConfigured('channel_d')).toThrow();
+    expect(() => googleCredentials('channel_b')).toThrow(/GOOGLE_CLIENT_SECRET__CHANNEL_B/);
+    expect(() => googleConfigured('channel_b')).toThrow();
   });
 });

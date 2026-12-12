@@ -51,7 +51,7 @@ export function seedDemo(db, { reset = true } = {}) {
 
   // Costs: one shared recurring (by_revenue), one direct one-off.
   createCost(db, { kind: 'recurring', category: 'TTS', description: 'ElevenLabs', amount: 99, currency: 'USD', channel_id: null, allocation_rule: 'by_revenue', start_date: '2026-04-01', end_date: null, source: 'manual' });
-  createCost(db, { kind: 'one_off', category: 'Narração', description: 'Freelancer', amount: 40, currency: 'EUR', channel_id: 'channel_b', start_date: '2026-05-10', source: 'manual' });
+  createCost(db, { kind: 'one_off', category: 'Narração', description: 'Fiverr', amount: 40, currency: 'EUR', channel_id: 'channel_b', start_date: '2026-05-10', source: 'manual' });
 
   return { ok: true, note: 'seed determinístico aplicado' };
 }
